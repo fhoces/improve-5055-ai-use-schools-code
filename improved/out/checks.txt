@@ -1,0 +1,51 @@
+# Checks of the chain. Runs on toy and made-up files only; no share of made-up answers is a finding.
+PASS	T1 n kept, all students	ours=5.000000	want=5.000000
+PASS	T1 weighted share of use, all students (6/13)	ours=0.461538	want=0.461538
+PASS	T1 standard error	ours=0.297186	want=0.297186
+PASS	T1 logit lower bound	ours=0.030053	want=0.030053
+PASS	T1 logit upper bound	ours=0.959534	want=0.959534
+PASS	T2 share of 'never' is not use: middle school share (2/3)	ours=0.666667	want=0.666667
+PASS	T3/T4 high school share (g9, g10: 4/10)	ours=0.400000	want=0.400000
+PASS	T4 middle school n (g7, g7)	ours=2.000000	want=2.000000
+PASS	T5 component less than monthly (2/13)	ours=0.153846	want=0.153846
+PASS	T5 component at least monthly (1/13)	ours=0.076923	want=0.076923
+PASS	T5 component weekly or more (3/13)	ours=0.230769	want=0.230769
+PASS	T5 components sum to the total	ours=0.461538	want=0.461538
+PASS	T6 no weight column stops the chain	ours=1.000000	want=1.000000
+PASS	M1 made-up file: n all students under the frozen population	ours=852.000000	want=852.000000
+PASS	M2 made-up file: n middle school	ours=321.000000	want=321.000000
+PASS	M3 made-up file: n high school	ours=531.000000	want=531.000000
+PASS	M4 made-up file: n all answering (switch C2)	ours=921.000000	want=921.000000
+all passed
+PASS	U1 n kept, all students (grades 6 and 12 inside)	ours=8.000000	want=8.000000
+PASS	U2 share of use, all students, 'daily' is use (9/13)	ours=0.692308	want=0.692308
+PASS	U3 once per week or more holds 4 and 5 (7/13)	ours=0.538462	want=0.538462
+PASS	U4 less than once a month (1/13)	ours=0.076923	want=0.076923
+PASS	U5 middle school n (grades 6, 7, 8)	ours=4.000000	want=4.000000
+PASS	U6 middle school share (3/6)	ours=0.500000	want=0.500000
+PASS	U7 high school n (grades 9, 11, 12)	ours=4.000000	want=4.000000
+PASS	U8 high school share (6/7)	ours=0.857143	want=0.857143
+all passed
+PASS	P1 printed components sum to the printed total, all	sum=54	printed=54
+PASS	P1 printed components sum to the printed total, middle	sum=41	printed=41
+PASS	P1 printed components sum to the printed total, high	sum=61	printed=61
+PASS	P2 logit interval gives the printed bounds of Table A.1, all	design effects that fit: 1.19 to 1.63
+PASS	P2 logit interval gives the printed bounds of Table A.1, middle	design effects that fit: 1.00 to 1.12
+PASS	P2 logit interval gives the printed bounds of Table A.1, high	design effects that fit: 1.18 to 1.58
+DIAG	P2 Wald interval (diagnostic), all	design effects that fit: 1.23 to 1.63
+DIAG	P2 Wald interval (diagnostic), middle	design effects that fit: none
+DIAG	P2 Wald interval (diagnostic), high	design effects that fit: 1.19 to 1.57
+all passed
+PASS	planted: unweighted share (weights set to 1)	tests failing=13
+PASS	planted: 'never' counted as use	tests failing=10
+PASS	planted: blank answers counted as never	tests failing=10
+PASS	planted: grade 5 counted as middle school	tests failing=10
+PASS	planted: grade 9 counted as middle school	tests failing=7
+PASS	planted: Wald interval in place of logit	tests failing=2
+PASS	planted: variance without the n/(n-1) factor	tests failing=3
+PASS	planted: all respondents kept whatever the grade	tests failing=8
+PASS	planted: 'daily' (5) left out of use	tests failing=3
+PASS	planted: 'once per week or more' holds answer 4 only	tests failing=1
+PASS	planted: grade 12 left out of high school	tests failing=6
+PASS	planted: grade 6 left out of middle school	tests failing=5
+12 of 12 planted errors caught

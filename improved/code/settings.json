@@ -1,0 +1,18 @@
+{
+  "_note": "Each switch carries its place in the report (RAND RR-A4180-1, 2025). Defaults are the frozen choices of log/frozen.txt.",
+  "answer_file": {"value": "answers.csv", "place": "C1: the February to March 2025 AYP survey (page 2; Table A.1 n = 852)"},
+  "id_column": {"value": "respondent_id", "place": "C6: name not known, portal file not seen"},
+  "answer_column": {"value": "ai_schoolwork_freq", "place": "C6; question and codes in the note to Figure 1 (page 3)"},
+  "grade_column": {"value": "grade", "place": "C6; self-reported grade, page 2"},
+  "weight_column": {"value": "weight", "place": "C6; ready-made weight of the panel, page 2 and note 3"},
+  "use_codes": {"value": [2, 3, 4, 5], "place": "Figure 1 note: 'never' (1) not shown; text page 3 'to some extent'"},
+  "components": {"value": {"less_than_monthly": [2], "at_least_monthly": [3], "weekly_or_more": [4, 5]},
+                 "place": "Figure 1 note and Table A.1: options 4 and 5 combined"},
+  "valid_codes": {"value": [1, 2, 3, 4, 5], "place": "Figure 1 note: five options"},
+  "grade_bands": {"value": {"middle_school": [6, 8], "high_school": [9, 12]}, "place": "C3: usual US grouping, not defined in the report"},
+  "population": {"value": "grades_6_to_12", "options": ["grades_6_to_12", "all_answering"],
+                 "place": "C2: Table A.1 and page 2 give 852 (= 321 + 531); Figure 1 prints N (all) = 921"},
+  "blanks": {"value": "drop", "options": ["drop", "as_never"], "place": "C4: not stated"},
+  "ci": {"value": "logit", "options": ["logit", "wald"], "place": "C5: asymmetric bounds in Table A.1; method not stated"},
+  "ci_level": {"value": 0.95, "place": "page 2: 95 percent confidence intervals"}
+}

@@ -1,0 +1,4 @@
+file	public_address	date	sha256	note
+RAND_RRA4180-1.pdf (the report, read only; not an input of the code)	https://doi.org/10.7249/rra4180-1	2026-12-25 (copy saved by the census project)	dc8371b57819d09d7f0c1d4575363958a2c1c2ecd80226214701cf618ff8cbf6	the report; not in this repository
+answers.csv (AYP student survey, February to March 2025)	https://rspdata.org (RAND Survey Panels Data Portal)	not obtained	-	private: free only after registration with an institutional address; not requested
+answers.csv (made-up)	written by code/make_madeup.py	2026-12-29	-	random answers and weights with the shape of Figure 1; means nothing

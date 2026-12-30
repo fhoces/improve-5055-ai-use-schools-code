@@ -1,0 +1,76 @@
+Frozen note, study 5055: "AI Use in Schools Is Quickly Increasing but Guidance Lags Behind: Findings from the RAND Survey Panels"
+(Doss, Bozick, Schwartz, Chu, Rainey, Woo, Reich, Dukes; RAND research report RR-A4180-1, 2025, https://doi.org/10.7249/rra4180-1).
+Written: Tue Dec 29 19:50:21 PST 2026 (clock from the command date). Nothing has been run yet.
+
+ROUTE: 3 (key data private, method described). The answers of the American Youth Panel (AYP) are on the RAND Survey Panels Data
+Portal (rspdata.org) only for registered users with an institutional address; the census project has none. Nothing is fetched.
+Level sought: 3 of 6, mark "our code, never run on the authors' data".
+
+MAIN NUMBER: 54 percent of middle school and high school students said in winter 2025 that they use AI to some extent for
+schoolwork. Places: Key findings (page 2), text on page 3, Figure 1 (page 3, bar "All students" = 54), Table A.1 (page 13,
+its three rows for All students: 21 + 12 + 21). Side numbers of the same figure: middle school 41, high school 61; the nine
+component shares and their 95 percent intervals of Table A.1.
+Runner-up (not built): 53 percent of ELA, math and science teachers (Figure 2, N = 8,601, ATP). Same weighting gap.
+
+MATCH RULE (for any future run on the authors' data; no run of ours can match, there are no data): within 4 percent in levels
+and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant or "no effect",
+it must round to the printed digits. Both conditions hold together. 54 has two digits: the result must round to 54 and lie in
+[51.84, 56.16].
+
+THE CHAIN (as the report describes it; page 2, Figure 1 note, Table A.1, notes 2 and 3):
+1. Records: one row per AYP respondent of the survey that asked "How often do you use AI to help with your schoolwork?"
+   Answers: (1) never, (2) less than once a month, (3) at least once per month, (4) at least once per week, (5) daily.
+2. Keep respondents with an answer to that question (a blank or a refusal is dropped from numerator and denominator).
+3. Population: middle school and high school students by self-reported grade (page 2: "categorized based on self-reported
+   grade enrollment"). Middle school = grades 6 to 8, high school = grades 9 to 12.
+4. Use = answer 2, 3, 4 or 5 (everyone who did not answer "never"; Figure 1 note and text: "to some extent").
+   Components: {2}, {3}, {4, 5} ("once per week or more" combines 4 and 5).
+5. Weighted share: sum of weight times use, over sum of weight, among kept rows. Weights are a ready-made column of the panel
+   file (page 2: weighted to national distributions of key demographic variables; note 3 lists the kind of variables; the
+   acknowledgments name a RAND colleague who managed and weighted the samples). We do NOT build weights: the variables and
+   national figures are not named and the technical documentation is called forthcoming. If the file has no ready-made weight
+   column, the chain stops there: the weighting step is not described well enough to code.
+6. 95 percent interval: see choice C5.
+7. Round to whole percent.
+
+CHOICES THE REPORT LEAVES OPEN (each is a named switch in code/settings.json):
+C1 Which survey. Page 2 lists two AYP student surveys in 2025: 1,261 students (January to February) and 852 middle and high
+   school students (February to March). Chosen: the February to March survey, because Table A.1 prints n = 852 for All students
+   with the same shares as Figure 1. The code takes whichever file it is given; the choice is the file.
+C2 Which count is the sample. Figure 1 prints N (all) = 921, n (middle) = 321, n (high) = 531; 321 + 531 = 852. Table A.1 prints
+   n = 852 for All students. Chosen: 852, the middle and high school respondents (switch population = "grades_6_to_12").
+   Reasons: Table A.1 and page 2 both give 852; the text says "middle school and high school students". A reading of 921: all
+   respondents to the question, the 69 others outside grades 6 to 12 (note 2 says some 12-year-olds reported grade 5) or with no
+   grade. Switch population = "all_answering" gives that reading. Not called an error: the report does not say which count
+   the 54 rests on, and both may round to 54.
+C3 Grade cut: middle = 6 to 8, high = 9 to 12 (the usual US grouping; the report does not define it). Switch grade_bands.
+C4 Blank answers: dropped from both parts of the share (switch blanks = "drop"). Reading "blank = never" is switch "as_never".
+C5 Interval: the report prints asymmetric 95 percent bounds (for example 13 [10, 18]), which a symmetric Wald interval cannot
+   give. Chosen: logit-transformed interval on the linearized (Taylor) standard error of the weighted share, each respondent its
+   own sampling unit, sampled with replacement, Student t with n - 1 degrees of freedom (the default of Stata svy: proportion and
+   of R survey::svyciprop "logit"). No strata or clusters are described. Switch ci = "logit" or "wald".
+C6 Weight column name, answer column name, grade column name: not known (the portal file was not seen). Switches.
+C7 Rounding: the share of answers 2 to 5 is computed directly and rounded once (not the sum of rounded components).
+
+INPUTS: none of the authors. The answer file is private (portal, registration with an institutional address). For tests only:
+made-up answer files written by code/make_madeup.py with the shape of Figure 1 (321 middle school and 531 high school answers,
+69 answers from rows outside grades 6 to 12 or with no grade, some blank answers), random answers and random weights. Their
+shares mean nothing and are never reported as findings. Printed targets live in test/ only.
+
+TESTS THAT MUST FAIL ON A WRONG CHAIN (on toy files with hand-computed results, in test/):
+T1 weighted share and interval on a toy file (catches: unweighted share; Wald interval in place of logit; wrong variance).
+T2 "never" (code 1) counted as use: must fail.  T3 blank answers counted as "never": must fail.
+T4 grade 5 counted as middle school, or grade 9 as middle school: must fail.  T5 components {2},{3},{4,5} sum to the total.
+Checks on printed values (test/ only): P1 the printed components sum to the printed totals (21+12+21=54, 18+10+13=41,
+23+13+25=61): supports reading "use = not never". P2 interval form: for each group of Table A.1 (All, middle, high), there is
+a design effect in [1.00, 4.00] (step 0.01) such that for each of its three rows some share within half a point of the printed
+one (step 0.05 point) gives logit bounds that round to the printed bounds; the same search for Wald is reported as a diagnostic.
+Planted errors (test/planted.py): unweighted share; never counted as use; blanks as never; grade 5 in middle school; Wald
+interval. Each must make the tests fail.
+
+WHAT I HAD SEEN BEFORE WRITING THIS: the report's text and the printed numbers above. No data of the authors (there are none
+in reach) and no run of any code.
+
+Added at the second check (Tue Dec 29 19:59:40 PST 2026, clock from the command date; the lines above are unchanged):
+- C8, a choice the note above does not name: the intervals of the grade bands treat each band as its own sample (n and t from its own rows), not as a domain of the 852. On made-up data the two forms differ by at most 0.03 point in the bounds of the bands; the shares and the all-students interval are the same.
+- Tests added: test/test_more.py (answer 5 and grades 6, 7, 8, 9, 11, 12) and four planted errors that first passed (daily left out of use; once per week or more = answer 4 only; grade 12 or grade 6 left out of its band).

@@ -1,0 +1,13 @@
+group	measure	n	share_pct	lower_pct	upper_pct	share_rounded	se
+all_students	any_use	852	79.7353	76.4226	82.6881	80	0.015958
+all_students	less_than_monthly	852	20.0512	17.1809	23.2662	20	0.015498
+all_students	at_least_monthly	852	19.6492	16.7876	22.8645	20	0.015476
+all_students	weekly_or_more	852	40.0350	36.4266	43.7548	40	0.018700
+middle_school	any_use	321	75.4730	69.8264	80.3602	75	0.026812
+middle_school	less_than_monthly	321	18.0682	13.7079	23.4387	18	0.024682
+middle_school	at_least_monthly	321	19.2555	14.8747	24.5544	19	0.024575
+middle_school	weekly_or_more	321	38.1493	32.4409	44.2050	38	0.030027
+high_school	any_use	531	82.2016	77.9636	85.7733	82	0.019850
+high_school	less_than_monthly	531	21.1986	17.5540	25.3670	21	0.019887
+high_school	at_least_monthly	531	19.8770	16.2572	24.0711	20	0.019880
+high_school	weekly_or_more	531	41.1261	36.5268	45.8859	41	0.023889
